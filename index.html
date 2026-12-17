@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apoyo para el viaje del profesor a Chincha</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head><body><main>
+<header class="card">
+  <p class="eyebrow">Colecta de apoyo</p>
+  <h1>Apoyemos el viaje del profesor a Chincha</h1>
+  <div class="story">
+    <p>Estamos organizando una colecta para brindar apoyo económico al profesor en su viaje a Chincha.</p>
+    <p>La colaboración es voluntaria. Agradecemos sinceramente a todas las personas que deseen brindar su apoyo.</p>
+    <p class="note">Gracias por apoyar al profesor en su viaje a Chincha.</p>
+  </div>
+</header>
+<section class="card" aria-live="polite">
+  <h2>Total recaudado</h2>
+  <div class="big" id="total">S/ 0</div>
+</section>
+<section class="card">
+  <h2>Cómo colaborar</h2>
+  <div class="step"><b>1</b><p>Abre Yape y envía tu aporte a este número. Verifica que el titular sea <strong id="titular"></strong>.</p></div>
+  <div class="yape"><div><div class="muted" style="font-size:.85rem">Yape a nombre de <span id="titular2"></span></div><div class="num" id="yapeNum"></div></div>
+  <button class="btn" id="copiar" type="button">Copiar número</button></div>
+  <div class="step"><b>2</b><p>Vuelve aquí, completa tus datos y sube la captura de tu comprobante.</p></div>
+</section>
+<form class="card" id="form" novalidate>
+  <h2>Registra tu aporte</h2>
+  <label for="nombre">Tu nombre completo<input type="text" id="nombre" autocomplete="name" maxlength="80" placeholder="Ej. María Pérez"></label>
+  <div><div style="font-weight:600;font-size:.92rem;margin-bottom:8px">Monto donado (S/)</div>
+    <div class="chips"><button type="button" class="chip" data-v="10" aria-pressed="false">S/ 10</button><button type="button" class="chip" data-v="20" aria-pressed="false">S/ 20</button><button type="button" class="chip" data-v="50" aria-pressed="false">S/ 50</button><button type="button" class="chip" data-v="100" aria-pressed="false">S/ 100</button></div>
+    <input type="number" id="monto" inputmode="decimal" min="1" max="10000" step="0.5" placeholder="Otro monto" style="margin-top:10px"></div>
+  <label for="comprobante">Captura del comprobante de Yape (JPG, PNG o WebP, máx. 5 MB)<input type="file" id="comprobante" accept="image/jpeg,image/png,image/webp"></label>
+  <label for="mensaje">Mensaje de ánimo (opcional)<textarea id="mensaje" maxlength="240" placeholder="Un mensaje para el profesor (opcional)"></textarea></label>
+  <div id="formMsg" role="status" hidden></div>
+  <button class="btn" id="enviar" type="submit">Enviar mi donación</button>
+  <p class="muted" style="font-size:.85rem">Tu comprobante solo lo ve quien administra la campaña. Tu nombre aparece en el muro cuando tu donación sea verificada.</p>
+</form>
+<section class="card"><h2>Muro de colaboradores</h2><ul class="wall" id="wall"></ul>
+  <p class="muted" id="wallEmpty">Aquí aparecerán las personas que hayan realizado un aporte verificado.</p></section>
+<footer>Organiza: <span id="org"></span></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+</body></html>

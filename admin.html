@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administración · Viaje del profesor a Chincha</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head><body><main class="wide">
+<header class="card">
+  <p class="eyebrow">Administración</p><h1 style="font-size:1.8rem">Aportes para el viaje a Chincha</h1>
+  <form id="login" class="row" style="align-items:end">
+    <label for="email" style="flex:1;min-width:200px">Correo<input type="email" id="email" autocomplete="username"></label>
+    <label for="pass" style="flex:1;min-width:200px">Contraseña<input type="password" id="pass" autocomplete="current-password"></label>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+  <div id="loginMsg" class="msg err" hidden></div>
+  <div class="row"><a href="/">Ver página pública</a> <button id="salir" class="btn ghost small" type="button" hidden>Cerrar sesión</button></div>
+</header>
+<section class="card" id="panel" hidden>
+  <div class="stats">
+    <div><div class="muted">Verificado</div><div class="big" id="aVer">S/ 0</div></div>
+    <div><div class="muted">Pendiente</div><div class="big" id="aPen">S/ 0</div></div>
+    <div><div class="muted">Registros</div><div class="big" id="aN">0</div></div>
+  </div>
+  <div class="row"><button class="btn ghost small" id="csv" type="button">Descargar CSV (verificadas)</button></div>
+  <div id="aMsg" class="msg err" hidden></div>
+  <div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Donante</th><th>Monto</th><th>Estado</th><th>Comprobante</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+  <p class="muted" id="aEmpty">Todavía no hay aportes registrados.</p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="assets/admin.js"></script>
+</body></html>
